@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love Roqaya ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    overflow: hidden;
+    text-align: center;
+    color: white;
+}
+
+/* SCREENS */
+.screen {
+    width: 100%;
+    height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: absolute;
+    padding: 20px;
+}
+
+.active {
+    display: flex;
+}
+
+/* FIRST SCREEN */
+#screen1 {
+    background: linear-gradient(135deg, #ff758c, #ff7eb3, #ffd1dc);
+}
+
+/* SECOND SCREEN */
+#screen2 {
+    background: linear-gradient(135deg, #2b1055, #7597de);
+}
+
+/* THIRD SCREEN */
+#screen3 {
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    overflow: hidden;
+}
+
+/* BUTTON */
+button {
+    padding: 15px 35px;
+    border: none;
+    border-radius: 30px;
+    font-size: 18px;
+    cursor: pointer;
+    background: white;
+    color: #ff4e91;
+    margin-top: 30px;
+    font-weight: bold;
+    transition: 0.4s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background: #ff4e91;
+    color: white;
+}
+
+/* FLOAT ANIMATION */
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* HEARTS */
+.heart {
+    position: absolute;
+    font-size: 25px;
+    animation: float 4s linear infinite;
+}
+
+/* LETTER */
+.letter {
+    max-width: 800px;
+    font-size: 22px;
+    line-height: 1.8;
+    text-align: center;
+    min-height: 250px;
+}
+
+.highlight {
+    color: #ff8ad8;
+    font-weight: bold;
+    text-shadow: 0 0 10px #ff4e91;
+}
+
+/* KISSES */
+.kiss-bg {
+    position: absolute;
+    font-size: 30px;
+    animation: float 6s linear infinite;
+    opacity: 0.7;
+}
+
+/* LOVE BAR */
+@keyframes fillBar {
+    from { width: 0%; }
+    to { width: 100%; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="bgMusic" preload="auto" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="screen1">
+    <h1>Before you open the gift see this 💝</h1>
+
+    <div id="introText" style="
+        max-width:600px;
+        font-size:20px;
+        line-height:1.6;
+        margin-top:20px;
+        min-height:120px;
+    "></div>
+  <button onclick="startMusic()">click here first ya katkoty</button>
+    <button onclick="showHearts()">Click here for more love</button>
+   
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen" id="screen2">
+    <h1>To My Beautiful Roqaya 🌹</h1>
+    <div class="letter" id="typedText"></div>
+    <button onclick="goToThird()">Last things, click here</button>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen" id="screen3">
+
+    <h1 style="font-size:40px;">Wait… One More Thing 😌</h1>
+
+    <div style="margin-top:20px;">
+        <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" 
+             style="width:200px;border-radius:20px;margin:10px;">
+        
+        <img src="https://media.giphy.com/media/l0HlBO7eyXzSZkJri/giphy.gif" 
+             style="width:200px;border-radius:20px;margin:10px;">
+    </div>
+
+    <div style="margin-top:30px;">
+        <div style="font-size:24px;">Love Level:</div>
+        <div style="background:white;width:300px;height:30px;border-radius:20px;margin:15px auto;overflow:hidden;">
+            <div style="background:#ff4e91;width:100%;height:100%;animation: fillBar 2s ease-out;"></div>
+        </div>
+        <div style="font-size:22px;">9999999999% 💖</div>
+    </div>
+
+    <div style="margin-top:40px;font-size:28px;font-weight:bold;">
+        You are officially stuck with me forever 😈❤️
+    </div>
+
+    <div style="font-size:50px;margin-top:20px;">
+        💞 💘 💝 💗 💓 💋 💋 💋
+    </div>
+
+</div>
+
+<script>
+
+/* INTRO TYPING TEXT */
+const introMessage = `
+This song is one of the things we shared a lot in our first days…
+
+This one… and El Ba5t 🎶
+
+Every time I hear it,
+I remember the beginning of us.
+`;
+
+function typeIntro() {
+    const element = document.getElementById("introText");
+    element.innerHTML = "";
+    let i = 0;
+    const speed = 40;
+
+    function typing() {
+        if (i < introMessage.length) {
+            element.innerHTML += introMessage.charAt(i);
+            i++;
+            setTimeout(typing, speed);
+        }
+    }
+
+    typing();
+}
+
+window.onload = function() {
+    typeIntro();
+};
+
+/* START MUSIC FROM SECOND 16 */
+function startMusic() {
+    const music = document.getElementById("bgMusic");
+    music.volume = 0.6;
+
+    if (music.readyState >= 1) {
+        music.currentTime = 16;
+        music.play().catch(e => console.log(e));
+    } else {
+        music.addEventListener("loadedmetadata", function () {
+            music.currentTime = 16;
+            music.play().catch(e => console.log(e));
+        }, { once: true });
+    }
+}
+
+/* HEART EFFECT */
+function showHearts() {
+    for (let i = 0; i < 40; i++) {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+    }
+
+    setTimeout(() => {
+        document.getElementById("screen1").classList.remove("active");
+        document.getElementById("screen2").classList.add("active");
+        startTyping();
+        startKisses();
+    }, 2000);
+}
+
+/* SECOND SCREEN TYPING */
+const text = `
+I can’t describe to you how much I love you.
+
+Maybe sometimes I make wrong actions…
+but <span class="highlight">I truly love you</span> more than words can say.
+
+I love your face.
+I love your smile.
+I love your reactions.
+And every time I see your cheeks…
+I fall in love again 💖
+
+<span class="highlight">Love you more than you imagine ❤️</span>
+`;
+
+let i = 0;
+function startTyping() {
+    const typedEl = document.getElementById("typedText");
+    typedEl.innerHTML = "";
+    i = 0;
+    const speed = 30;
+
+    function typeWriter() {
+        if (i < text.length) {
+            if (text.charAt(i) === "<") {
+                const tagEnd = text.indexOf(">", i);
+                if (tagEnd !== -1) {
+                    typedEl.innerHTML += text.slice(i, tagEnd + 1);
+                    i = tagEnd + 1;
+                    setTimeout(typeWriter, 0);
+                    return;
+                }
+            }
+            typedEl.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typeWriter, speed);
+        }
+    }
+
+    typeWriter();
+}
+
+/* FLOATING KISSES */
+function startKisses() {
+    setInterval(() => {
+        let kiss = document.createElement("div");
+        kiss.classList.add("kiss-bg");
+        kiss.innerHTML = "💋";
+        kiss.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(kiss);
+        setTimeout(() => kiss.remove(), 6000);
+    }, 500);
+}
+
+/* FUNNY CHAOS */
+function funnyChaos() {
+    setInterval(() => {
+        let emoji = document.createElement("div");
+        emoji.innerHTML = ["😂","😍","💖","💋","😜","🥰"][Math.floor(Math.random()*6)];
+        emoji.style.position = "absolute";
+        emoji.style.left = Math.random() * 100 + "vw";
+        emoji.style.fontSize = "40px";
+        emoji.style.top = "-10vh";
+        emoji.style.animation = "float 5s linear";
+        document.body.appendChild(emoji);
+        setTimeout(() => emoji.remove(), 5000);
+    }, 400);
+}
+
+function goToThird() {
+    document.getElementById("screen2").classList.remove("active");
+    document.getElementById("screen3").classList.add("active");
+    funnyChaos();
+}
+
+</script>
+
+</body>
+</html>
